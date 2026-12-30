@@ -893,10 +893,11 @@ class TLC59711:
         """
         if 0 <= key < self.pixel_count:
             pixel_start = key * COLORS_PER_PIXEL
+            # buffer channel order is blue, green, red
             return (
-                self._get_channel_16bit_value(pixel_start + 0),
-                self._get_channel_16bit_value(pixel_start + 1),
                 self._get_channel_16bit_value(pixel_start + 2),
+                self._get_channel_16bit_value(pixel_start + 1),
+                self._get_channel_16bit_value(pixel_start + 0),
             )
         # else:
         raise IndexError(f"index {key} out of range [0..{self.pixel_count}]")
